@@ -1,0 +1,4 @@
+Icones: Solar Icon Set (Bold Duotone), por 480 Design e R4IN80W.
+Licenca: Creative Commons Attribution 4.0 (CC BY 4.0) - https://creativecommons.org/licenses/by/4.0/
+Origem: https://www.figma.com/community/file/1166831539721848736 (via https://icon-sets.iconify.design/solar/)
+Alteracoes: reunidos em icons.txt. 'graphics-card', 'memory' e a palmeira sao desenhos do Oasis.
