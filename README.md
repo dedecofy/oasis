@@ -5,65 +5,89 @@
 <p align="center">
   <a href="#instalação">Instalação</a> ·
   <a href="#recursos">Recursos</a> ·
+  <a href="#consumo">Consumo</a> ·
   <a href="#compilar">Compilar</a> ·
   <a href="#problemas-conhecidos">Problemas conhecidos</a>
 </p>
 
 ## Sobre
 
-O Oásis é um monitor de desempenho para Windows e Linux, escrito em Rust. Ele mostra uso, temperatura, FPS, rede e consumo do computador em uma ilha no topo da tela e em uma janela com os detalhes.
+O Oásis mostra FPS, temperatura, uso e consumo do computador sem ocupar a tela. Os números ficam em uma ilha presa na borda, que aparece quando você clica e some quando você sai. Durante o jogo, ela pode ser solta e virar uma overlay.
 
-A ilha fica quase escondida na borda. Um clique mostra os números e outro abre o painel. Se for puxada para longe da borda, ela se solta e vira uma overlay.
+Para ver com calma, há uma janela com gráficos, histórico das partidas, gasto de energia e ferramentas de limpeza. O programa é escrito em Rust, não usa navegador embutido, não tem anúncios e não pede conta.
 
 <p align="center">
-  <img src="docs/abrir.png" alt="A ilha abrindo e fechando" width="720">
+  <img src="docs/abrir.png" alt="A ilha abrindo e passando pelas abas Resumo, Jogo, Mídia e Ações" width="100%">
 </p>
+
+O primeiro clique mostra os números. O segundo abre o painel, com quatro abas: Resumo, Jogo, Mídia e Ações.
 
 ## Recursos
 
-- Processador, placa de vídeo, memória, armazenamento e rede em tempo real
-- FPS, 1% low e frametime nos jogos, com histórico das partidas
-- Consumo estimado em watts e custo na conta de luz
-- Player com capa, tempo da música e controle de volume
-- Avisos de temperatura, memória, rede e jogo aberto
-- Liberação de memória e limpeza de arquivos temporários
-- Temas, materiais, opacidade, tamanhos e animações configuráveis
+### Solta da borda
 
-### Ilha
-
-Arraste para soltar da borda. Ela pode ficar no topo, nas laterais ou flutuando.
+Arraste a ilha para soltar. Ela pode flutuar em qualquer ponto da tela ou ficar presa no topo e nas laterais, onde os números passam para a vertical.
 
 <p align="center">
-  <img src="docs/soltar.png" alt="A ilha se soltando da borda" width="720">
+  <img src="docs/soltar.png" alt="A ilha sendo solta, arrastada, presa na lateral e devolvida ao topo" width="100%">
 </p>
 
-O painel aberto tem quatro abas:
+### Avisos
+
+A ilha avisa quando um jogo abre, quando a temperatura ou a memória passam do limite, quando o volume muda e quando a rede cai. Cada aviso pode ser desligado.
 
 <p align="center">
-  <img src="docs/painel.png" alt="Abas Resumo, Jogo, Mídia e Ações" width="100%">
+  <img src="docs/avisos.png" alt="Avisos de jogo, temperatura, volume e memória" width="100%">
 </p>
 
-Solta, a overlay tem quatro formatos:
+### Música
+
+Quando a faixa muda, aparecem a capa, o nome e o tempo. A cor pode seguir a capa, o tema ou uma cor fixa. Anterior, pausar, próxima e volume ficam na aba Mídia.
 
 <p align="center">
-  <img src="docs/formatos.png" alt="Formatos pílula, barra, lista e gráfico" width="100%">
+  <img src="docs/musica.png" alt="Aviso de troca de música" width="100%">
 </p>
 
-Quando a música muda, a ilha mostra a capa e o tempo:
+### Aparência
+
+São quatro formatos (pílula, barra, lista e gráfico), vários materiais e brilho na borda. Também dá para mudar tamanho, opacidade, velocidade das animações e quais números aparecem.
 
 <p align="center">
-  <img src="docs/musica.png" alt="Aviso de música" width="720">
+  <img src="docs/estilos.png" alt="Formatos, materiais e brilho da overlay" width="100%">
 </p>
 
 ### Janela
 
-| Painel | Desempenho |
+<p align="center">
+  <img src="docs/janela.png" alt="Navegação pelas páginas Painel, Desempenho, Otimização e Ilha" width="100%">
+</p>
+
+| Página | O que tem |
 | --- | --- |
-| <img src="docs/tela-painel.png" alt="Painel"> | <img src="docs/tela-desempenho.png" alt="Desempenho"> |
-| **Otimização** | **Energia** |
-| <img src="docs/tela-otimizacao.png" alt="Otimização"> | <img src="docs/tela-energia.png" alt="Energia"> |
-| **Ilha** | **Tema claro** |
-| <img src="docs/tela-ilha.png" alt="Configuração da ilha"> | <img src="docs/tela-clara.png" alt="Tema claro"> |
+| Painel | Resumo do computador, histórico e consumo |
+| Desempenho | Processador, placa de vídeo, memória, armazenamento e sistema em detalhe |
+| Jogos | FPS, 1% low, frametime e histórico das partidas |
+| Rede | Velocidade, latência e total usado |
+| Otimização | Liberar memória e apagar arquivos temporários |
+| Programas | O que está aberto e o que inicia com o sistema |
+| Energia | Watts, custo na conta de luz, plano de energia e desligamento programado |
+| Ilha e Ajustes | Conteúdo, aparência, comportamento e avisos |
+
+| Energia | Tema claro |
+| --- | --- |
+| <img src="docs/tela-energia.png" alt="Página Energia"> | <img src="docs/tela-clara.png" alt="Painel no tema claro"> |
+
+As animações foram gravadas no próprio programa, com números de exemplo.
+
+## Consumo
+
+| Situação | Memória | Processador |
+| --- | --- | --- |
+| Linux, só a ilha | 10 MB | 0,9% de um núcleo |
+| Linux, janela aberta | 20 MB | 4% de um núcleo |
+| Windows, uso normal por uma hora | 29 MB | 3,6% de um núcleo |
+
+Medido no Ubuntu 22.04 (WSL) e no Windows 11. No Linux o valor é o PSS e no Windows é a memória privada, por isso os dois não se comparam direto. O resultado muda com o intervalo de atualização e as animações escolhidas.
 
 ## Instalação
 
